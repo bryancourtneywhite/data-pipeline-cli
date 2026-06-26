@@ -15,4 +15,8 @@ class Extractor:
     def from_api(self, url: str, params: dict = {}) -> pd.DataFrame:
         response = requests.get(url, params=params, timeout=30)
         response.raise_for_status()
-        return pd.DataFrame(response.json())
+        data = response.json()
+        # Handle nested API responses (e.g. Open-Meteo returns {"hourly": {...}})
+        if "hourly" in data:
+            return pd.DataFrame(data["hourly"])
+        return pd.DataFrame(data)

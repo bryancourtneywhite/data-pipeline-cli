@@ -1,14 +1,19 @@
 database:
-  url: "sqlite:///pipeline.db"   # swap to postgresql+psycopg2://user:pass@host/db for Postgres
-  table_name: "records"
+  url: "sqlite:///pipeline.db"
+  table_name: "weather_records"
 
 source:
-  type: "file"                   # "file" or "api"
+  type: "api"
   file_path: "data/sample_input.csv"
-  api_url: ""
-  api_params: {}
+  api_url: "https://api.open-meteo.com/v1/forecast"
+  api_params:
+    latitude: 33.45
+    longitude: -112.07
+    hourly: temperature_2m,precipitation,windspeed_10m
+    timezone: America/Phoenix
+    forecast_days: 7
 
 pipeline:
   batch_size: 1000
   drop_duplicates: true
-  required_columns: ["id", "timestamp", "value"]
+  required_columns: ["time", "temperature_2m"]
