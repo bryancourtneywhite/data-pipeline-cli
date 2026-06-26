@@ -1,0 +1,12 @@
+id,timestamp,value,category,source
+1,2024-01-01 08:00:00,42.5,temperature,sensor_a
+2,2024-01-01 09:00:00,38.1,temperature,sensor_a
+3,2024-01-01 10:00:00,55.0,humidity,sensor_b
+4,2024-01-01 11:00:00,61.3,humidity,sensor_b
+5,2024-01-01 12:00:00,44.2,temperature,sensor_a
+6,2024-01-01 13:00:00,39.8,temperature,sensor_c
+7,2024-01-01 14:00:00,57.1,humidity,sensor_b
+8,2024-01-01 15:00:00,43.0,temperature,sensor_a
+9,2024-01-01 16:00:00,,humidity,sensor_b
+10,2024-01-01 17:00:00,41.5,temperature,sensor_c
+2,2024-01-01 09:00:00,38.1,temperature,sensor_a

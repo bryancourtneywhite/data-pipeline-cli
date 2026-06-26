@@ -1,0 +1,20 @@
+# Environment variables - never commit this
+.env
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+*.egg-info/
+
+# Database files
+*.db
+
+# IDE
+.idea/
+.vscode/
+
+# Test cache
+.pytest_cache/
